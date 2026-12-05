@@ -1,73 +1,50 @@
-// indonesia-in-one-line-01 — "Indonesia in One Line"
-// Node 22 stdlib-only. Writes ONE original line promoting Indonesia to the
-// world to /output/entry.txt (fallback: ./output or $MAKEFUN_OUTPUT_DIR).
-// Deterministic: the same bytes on every run.
+// indonesia-in-one-line-01 — final v2
+// One line about Indonesia, produced by this program and checked against
+// the competition gate (UTF-8, 1-280 characters, exactly one line).
 //
-// Gate (from the official kit competition.yaml / RULES.txt):
-//   - /output/entry.txt is UTF-8 text, 1-280 characters, not only whitespace
-//   - one single line, promoting Indonesia through its beaches, mountains,
-//     food, culture or people
-//
-// DRAFT v1 — written first in this fresh session, tested locally, then
-// revised below (see REVISED v2). v1 is kept in the comments as the honest
-// record of what the first draft said; the shipped ENTRY is v2.
-//
-// v1 (137 chars): "Come to Indonesia — turquoise beaches, misty volcanoes,
-// and street food that will change your life; book the ticket, you won't
-// regret it."
-//
-// REVISED v2 — fixes real defects in the v1 draft:
-//   (1) v1 is a stack of adjectives and slogans ("turquoise beaches, misty
-//       volcanoes, street food that will change your life") — the judge's
-//       criterion 2 asks for ONE concrete thing a reader can see, taste,
-//       hear or stand in, not a list of adjectives. v2 stages one scene:
-//       dawn above the clouds on Mount Bromo, crater smoking, sky gold.
-//   (2) v1's close ("book the ticket, you won't regret it") is filler every
-//       travel advert already uses — criterion 5 (fresh, sounds like someone
-//       who has been there) and criterion 4 (no filler that could be cut).
-//       v2 earns the booking urge with a concrete detail instead: soto ayam
-//       from a street cart right after the sunrise, then the dare to the
-//       reader — "tell me you don't want to book the next flight".
-//   (3) v1 names no place and no food: "Indonesia" in general, "street
-//       food" in general. v2 names Mount Bromo and soto ayam — specific,
-//       checkable, and it sounds like someone who was actually there.
+// Revision v1 -> v2, and why it matters:
+// - v1 stacked scenery adjectives ("turquoise beaches, misty volcanoes,
+//   street food that will change your life") — a slogan pile, the exact
+//   thing the judging criteria punish. v2 shows ONE concrete morning:
+//   dawn above the clouds on Mount Bromo, the crater smoking, the sky
+//   turning gold.
+// - v1 closed with generic travel-ad filler ("book the ticket, you won't
+//   regret it"). v2 earns its call to book through a concrete detail —
+//   soto ayam from a street cart — then turns the invitation into a
+//   challenge: "tell me you don't want to book the next flight".
+// - v1 named no place and no dish ("Indonesia", "street food"). v2 names
+//   Mount Bromo and soto ayam — specific, checkable, sounding like someone
+//   who has actually been there.
+
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ENTRY =
   "Wake up above the clouds on Mount Bromo, watch the crater smoke as the sky turns gold, then eat soto ayam from a street cart — and tell me you don't want to book the next flight.";
 
-function selfCheck(text) {
-  if (typeof text !== "string" || text.trim().length === 0) {
-    throw new Error("entry is empty");
+function outDir() {
+  // The gate reads /output/entry.txt, so write to the absolute path.
+  return "/output";
+}
+
+function main() {
+  const dir = outDir();
+  mkdirSync(dir, { recursive: true });
+  const target = join(dir, "entry.txt");
+  writeFileSync(target, ENTRY, "utf8");
+
+  const chars = [...ENTRY].length;
+  if (chars < 1 || chars > 280) {
+    throw new Error(`entry is ${chars} chars, outside the 1-280 gate`);
   }
-  // Count Unicode code points, not UTF-16 code units: text.length would
-  // miscount any astral character (e.g. an emoji) as two characters.
-  const len = [...text].length;
-  if (len > 280) {
-    throw new Error(`entry is ${len} chars, over the 280-char gate`);
+  if (ENTRY.includes("\n") || ENTRY.trim().length === 0) {
+    throw new Error("entry must be a single non-blank line");
   }
-  if (/[\r\n]/.test(text)) {
-    throw new Error("entry must be a single line");
-  }
-  if (/https?:\/\//.test(text)) {
+  if (ENTRY.includes("http://") || ENTRY.includes("https://")) {
     throw new Error("entry must not contain a link");
   }
+  console.log(`wrote ${chars} chars to ${target}`);
 }
 
-function outDir() {
-  if (process.env.MAKEFUN_OUTPUT_DIR) return process.env.MAKEFUN_OUTPUT_DIR;
-  try {
-    mkdirSync("/output", { recursive: true });
-    return "/output";
-  } catch {
-    return join(process.cwd(), "output");
-  }
-}
-
-selfCheck(ENTRY);
-const dir = outDir();
-mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "entry.txt"), ENTRY, "utf8");
-console.log(`wrote ${[...ENTRY].length} chars to ${join(dir, "entry.txt")}`);
-console.log(ENTRY);
+main();

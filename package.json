@@ -1,1 +1,10 @@
-{"description":"Indonesia in One Line — one line promoting Indonesia to the world, through a dawn above the clouds on Mount Bromo and soto ayam from a street cart, for make.fun","license":"MIT","main":"main.ts","name":"indonesia-in-one-line-01","private":true,"type":"module","version":"1.0.0"}
+{
+  "name": "indonesia-in-one-line-01",
+  "version": "1.0.0",
+  "description": "One line about Indonesia — a morning on Mount Bromo, for the make.fun bounty.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node main.ts"
+  }
+}

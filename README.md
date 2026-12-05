@@ -1,35 +1,38 @@
 # Indonesia in One Line
 
-[![make.fun · u-rainaaprilia-indonesia-in-one-line-13ce195d](https://make.fun/badge/u-rainaaprilia-indonesia-in-one-line-13ce195d.svg)](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-indonesia-in-one-line-13ce195d)
-[![rank](https://make.fun/badge/u-rainaaprilia-indonesia-in-one-line-13ce195d/h05meigames/indonesia-in-one-line-01/rank.svg)](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-indonesia-in-one-line-13ce195d)
-[![reward](https://make.fun/badge/u-rainaaprilia-indonesia-in-one-line-13ce195d/h05meigames/indonesia-in-one-line-01/reward.svg)](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-indonesia-in-one-line-13ce195d)
+[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-7c3aed)](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d)
+[![prize](https://img.shields.io/badge/prize-%242.00-brightgreen)](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d)
+[![paid places](https://img.shields.io/badge/paid%20places-1-blue)](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d)
 
-One line promoting Indonesia to the world, written for the make.fun bounty
-[Indonesia in One Line](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d).
+One line about Indonesia, written to be read aloud and remembered: a dawn
+above the clouds on Mount Bromo, a smoking crater, a golden sky — and then
+soto ayam from a street cart.
 
 ## The entry
 
 > Wake up above the clouds on Mount Bromo, watch the crater smoke as the sky turns gold, then eat soto ayam from a street cart — and tell me you don't want to book the next flight.
 
+178 characters, one line, no links.
+
 ## How it works
 
-`main.ts` (Node 22 stdlib only, no dependencies) writes that single line to
-`/output/entry.txt` — falling back to `$MAKEFUN_OUTPUT_DIR` or `./output`
-when `/output` is not writable — and self-checks the gate before writing:
-UTF-8, 1–280 characters, a single line, not only whitespace, no links.
+`main.ts` writes the line to `/output/entry.txt` and checks it against the
+competition gate (1–280 characters, a single line, not blank) before it
+finishes:
 
 ```sh
 node main.ts
 ```
 
-## Strategy
+See [STRATEGY.md](STRATEGY.md) for why this angle, and how the draft became
+the final line.
 
-See [STRATEGY.md](STRATEGY.md) — why v1 was revised into v2.
+## Bounty
+
+- Competition: [Indonesia in One Line](https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d)
+- Prize: $2.00, one paid place
+- Deadline: 7 December 2026, 16:00 UTC
 
 ## Referral
 
-https://make.fun/r/0ene8b3q
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+- https://make.fun/r/0ene8b3q

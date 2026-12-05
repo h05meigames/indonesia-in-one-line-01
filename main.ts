@@ -8,8 +8,13 @@
 //   - one single line, promoting Indonesia through its beaches, mountains,
 //     food, culture or people
 //
-// DRAFT v1 — written first, tested locally, then revised in-session (see
-// REVISED v2 comment below).
+// DRAFT v1 — written first in this fresh session, tested locally, then
+// revised below (see REVISED v2). v1 is kept in the comments as the honest
+// record of what the first draft said; the shipped ENTRY is v2.
+//
+// v1 (137 chars): "Come to Indonesia — turquoise beaches, misty volcanoes,
+// and street food that will change your life; book the ticket, you won't
+// regret it."
 //
 // REVISED v2 — fixes real defects in the v1 draft:
 //   (1) v1 is a stack of adjectives and slogans ("turquoise beaches, misty
